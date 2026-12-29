@@ -94,7 +94,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 
 export function getConfigPath(): string {
 	const agentDir = getAgentDir();
-	return join(agentDir, "pi-beautiful-tui-x.json");
+	return join(agentDir, "colorful-tui.json");
 }
 
 function deepMerge<T>(base: T, override: unknown): T {
@@ -161,7 +161,7 @@ export function loadConfig(notify?: (msg: string, level: "warning" | "info") => 
 		return config;
 	} catch (err) {
 		notify?.(
-			`pi-beautiful-tui-x config parse error: ${err instanceof Error ? err.message : String(err)}`,
+			`colorful-tui config parse error: ${err instanceof Error ? err.message : String(err)}`,
 			"warning",
 		);
 		return structuredClone(DEFAULT_CONFIG);

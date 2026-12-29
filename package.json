@@ -1,18 +1,13 @@
 {
-  "name": "pi-beautiful-tui-x",
+  "name": "colorful-tui",
   "version": "0.2.3",
-  "description": "Local fork of pi-beautiful-tui: adds thin line frames around tool calls instead of filled background blocks.",
+  "description": "Local fork of pi-beautiful-tui with thin tool-call frames, a configurable editor cursor and customizable settings.",
   "type": "module",
   "license": "MIT",
   "author": "smithyyang",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/smithyyang/pi-beautiful-tui.git"
-  },
-  "homepage": "https://github.com/smithyyang/pi-beautiful-tui#readme",
-  "bugs": {
-    "url": "https://github.com/smithyyang/pi-beautiful-tui/issues"
-  },
+  "repository": {},
+  "homepage": "",
+  "bugs": {},
   "keywords": [
     "pi-package",
     "pi",

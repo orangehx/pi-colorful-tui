@@ -93,7 +93,7 @@ export class BeautifulHeader implements Component {
 		this.getConfig = getConfig;
 		const pool = collectPiCommandNames(pi.getCommands());
 		this.tipCommands = pickSlashCommandTips(pool, {
-			fixed: ["pi-beautiful-tui-x"],
+			fixed: ["colorful-tui"],
 			count: 3,
 		});
 	}
