@@ -5,9 +5,14 @@
   "type": "module",
   "license": "MIT",
   "author": "smithyyang",
-  "repository": {},
-  "homepage": "",
-  "bugs": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/orangehx/pi-colorful-tui.git"
+  },
+  "homepage": "https://github.com/orangehx/pi-colorful-tui#readme",
+  "bugs": {
+    "url": "https://github.com/orangehx/pi-colorful-tui/issues"
+  },
   "keywords": [
     "pi-package",
     "pi",
@@ -19,7 +24,7 @@
     "telemetry"
   ],
   "files": [
-    "*.ts",
+    "src/**/*.ts",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -30,7 +35,7 @@
   },
   "pi": {
     "extensions": [
-      "./index.ts"
+      "./src/index.ts"
     ]
   },
   "peerDependencies": {
