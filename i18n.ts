@@ -96,6 +96,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			bar: "Bar |",
 			underline: "Underline _",
 			block: "Block █",
+			terminal: "Follow terminal",
 		},
 		frameColors: {
 			borderAccent: "Blue · borderAccent",
@@ -157,6 +158,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			bar: "竖线 │",
 			underline: "下划线 _",
 			block: "方块 █",
+			terminal: "跟随终端",
 		},
 		frameColors: {
 			borderAccent: "主题蓝 · borderAccent",

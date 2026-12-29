@@ -62,7 +62,8 @@ export class BeautifulEditor extends CustomEditor {
 		this.appliedCursor = cursor;
 		this.tui.setShowHardwareCursor(true);
 		const terminal = (this.tui as unknown as { terminal?: { write?: (data: string) => void } }).terminal;
-		const code = CURSOR_SHAPE_CODES[cursor] ?? CURSOR_SHAPE_CODES.bar!;
+		// "terminal" sends DECSCUSR 0 (default): the terminal's own shape and blink settings win.
+		const code = cursor === "terminal" ? 0 : (CURSOR_SHAPE_CODES[cursor] ?? CURSOR_SHAPE_CODES.bar!);
 		const sequence = `\x1b[${code} q`;
 		if (terminal?.write) terminal.write(sequence);
 		else process.stdout.write(sequence);
