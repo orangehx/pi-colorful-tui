@@ -281,8 +281,8 @@ export function registerSettingsCommand(
 		}, { overlay: true });
 	};
 
-	pi.registerCommand("pi-beautiful-tui", {
-		description: "Open the pi-beautiful-tui settings UI",
+	pi.registerCommand("pi-beautiful-tui-x", {
+		description: "Open the pi-beautiful-tui-x settings UI",
 		handler,
 	});
 }

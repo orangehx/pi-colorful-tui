@@ -130,7 +130,7 @@ export function loadConfig(notify?: (msg: string, level: "warning" | "info") => 
 		return config;
 	} catch (err) {
 		notify?.(
-			`pi-beautiful-tui config parse error: ${err instanceof Error ? err.message : String(err)}`,
+			`pi-beautiful-tui-x config parse error: ${err instanceof Error ? err.message : String(err)}`,
 			"warning",
 		);
 		return structuredClone(DEFAULT_CONFIG);

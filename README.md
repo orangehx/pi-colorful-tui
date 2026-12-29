@@ -1,4 +1,6 @@
-# pi-beautiful-tui
+# pi-beautiful-tui-x
+
+Local fork of pi-beautiful-tui. Adds thin line frames around tool calls (no filled tool backgrounds) and uses its own command/config name.
 
 A polished, multilingual, and themeable terminal UI extension for the [Pi coding agent](https://github.com/earendil-works/pi).
 
@@ -31,13 +33,13 @@ A polished, multilingual, and themeable terminal UI extension for the [Pi coding
 ### npm
 
 ```bash
-pi install npm:pi-beautiful-tui
+pi install ./path/to/pi-beautiful-tui-x
 ```
 
 ### GitHub
 
 ```bash
-pi install git:github.com/smithyyang/pi-beautiful-tui
+# local fork: see settings.json packages entry
 ```
 
 Reload Pi after installation if it is already running:
@@ -55,10 +57,9 @@ Reload Pi after installation if it is already running:
 Open the settings overlay:
 
 ```text
-/pi-beautiful-tui
+/pi-beautiful-tui-x
 ```
 
-The compatibility alias `/beautiful-tui` is also available.
 
 Settings include:
 
@@ -70,7 +71,7 @@ Settings include:
 配置保存在：
 
 ```text
-~/.pi/agent/pi-beautiful-tui.json
+~/.pi/agent/pi-beautiful-tui-x.json
 ```
 
 ## Styles / 主题
