@@ -1,14 +1,29 @@
-# pi-pi-colorful-tui
+# pi-colorful-tui
 
-Local fork of pi-colorful-tui (formerly pi-colorful-tui). Adds thin line frames around tool calls, configurable frame colors and editor cursor shape.
+A local fork of **[pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui)** by **[smithyyang](https://github.com/smithyyang)**, which is itself a polished, multilingual and themeable terminal UI extension for the [Pi coding agent](https://github.com/earendil-works/pi).
 
-Local fork of pi-colorful-tui. Adds thin line frames around tool calls (no filled tool backgrounds) and uses its own command/config name.
+本仓库是基于 **[smithyyang/pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui)** 修改的本地分支，感谢原作者 [smithyyang](https://github.com/smithyyang) 的出色工作。
 
-A polished, multilingual, and themeable terminal UI extension for the [Pi coding agent](https://github.com/earendil-works/pi).
+## Fork changes / 本分支改动
 
-一款为 Pi coding agent 打造的精致、多语言、可切换主题的终端界面扩展。
+- Thin line frames around tool calls instead of filled background blocks (`toolFrame`)
+- Configurable tool frame color via Pi theme tokens (`toolFrameColor`)
+- Configurable input editor cursor shape: bar, underline, block, or follow terminal (`editorCursor`)
+- Detects Pebrel as a Nerd Font terminal so footer icons render correctly
+- Renamed package, settings command and config to `pi-colorful-tui`
 
-## Features / 功能
+- 工具调用改用细线圆角框，去掉大块填充背景（`toolFrame`）
+- 工具线框颜色可在设置页切换主题色 token（`toolFrameColor`）
+- 输入框光标形状可选：竖线、下划线、方块、跟随终端（`editorCursor`）
+- 把 Pebrel 加入 Nerd Font 终端识别，修复底部状态栏图标变成字符的问题
+- 包名、设置命令（`/pi-colorful-tui`）与配置文件名改为 `pi-colorful-tui`
+
+## Credits / 致谢
+
+- Upstream project: [pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui) by [smithyyang](https://github.com/smithyyang)
+- Pi coding agent: [earendil-works/pi](https://github.com/earendil-works/pi)
+
+## Upstream features / 原版特性
 
 - Thirteen coordinated styles, including OpenTUI, Cyberpunk, Aurora, Jade Ink, Matrix, Industrial, Cosmos, and Mono
 - Theme-specific Nerd Font icon packs with safe ASCII fallback
@@ -67,6 +82,8 @@ Settings include:
 
 - Enable or disable the custom UI
 - Select language and visual style
+- Toggle tool call line frames and pick the frame color
+- Choose the editor cursor shape (bar, underline, block, or follow terminal)
 - Toggle footer segments, including extension statuses
 - Enable telemetry globally or toggle TPS, TTFT, duration, tokens, stalls, and cost independently
 
