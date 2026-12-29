@@ -121,6 +121,7 @@ const NERD_FONT_TERMINALS = new Set([
 	"tabby",
 	"WindowsTerminal",
 	"vscode",
+	"pebrel",
 ]);
 
 function detectNerdFont(): boolean {
