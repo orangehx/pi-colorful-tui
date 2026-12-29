@@ -1,8 +1,8 @@
-# colorful-tui
+# pi-pi-colorful-tui
 
-Local fork of colorful-tui (formerly colorful-tui). Adds thin line frames around tool calls, configurable frame colors and editor cursor shape.
+Local fork of pi-colorful-tui (formerly pi-colorful-tui). Adds thin line frames around tool calls, configurable frame colors and editor cursor shape.
 
-Local fork of colorful-tui. Adds thin line frames around tool calls (no filled tool backgrounds) and uses its own command/config name.
+Local fork of pi-colorful-tui. Adds thin line frames around tool calls (no filled tool backgrounds) and uses its own command/config name.
 
 A polished, multilingual, and themeable terminal UI extension for the [Pi coding agent](https://github.com/earendil-works/pi).
 
@@ -35,7 +35,7 @@ A polished, multilingual, and themeable terminal UI extension for the [Pi coding
 ### npm
 
 ```bash
-pi install ./path/to/colorful-tui
+pi install ./path/to/pi-colorful-tui
 ```
 
 ### GitHub
@@ -59,7 +59,7 @@ Reload Pi after installation if it is already running:
 Open the settings overlay:
 
 ```text
-/colorful-tui
+/pi-colorful-tui
 ```
 
 
@@ -73,7 +73,7 @@ Settings include:
 配置保存在：
 
 ```text
-~/.pi/agent/colorful-tui.json
+~/.pi/agent/pi-colorful-tui.json
 ```
 
 ## Styles / 主题
@@ -115,9 +115,9 @@ Telemetry always uses OpenTUI's original glyphs and Pi-theme colors, independent
 
 ## Privacy and side effects / 隐私与副作用
 
-colorful-tui only changes UI components and stores its own JSON configuration. It does not modify prompts, model requests, context, messages, tools, or session contents. It does not read OAuth credentials.
+pi-colorful-tui only changes UI components and stores its own JSON configuration. It does not modify prompts, model requests, context, messages, tools, or session contents. It does not read OAuth credentials.
 
-colorful-tui 只接管界面组件并保存自身 JSON 配置；不会修改提示词、模型请求、上下文、消息、工具或会话内容，也不会读取 OAuth 凭据。
+pi-colorful-tui 只接管界面组件并保存自身 JSON 配置；不会修改提示词、模型请求、上下文、消息、工具或会话内容，也不会读取 OAuth 凭据。
 
 ## Credits
 

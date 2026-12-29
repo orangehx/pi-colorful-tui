@@ -301,8 +301,8 @@ export function registerSettingsCommand(
 		}, { overlay: true });
 	};
 
-	pi.registerCommand("colorful-tui", {
-		description: "Open the colorful-tui settings UI",
+	pi.registerCommand("pi-colorful-tui", {
+		description: "Open the pi-colorful-tui settings UI",
 		handler,
 	});
 }

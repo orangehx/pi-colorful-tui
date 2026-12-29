@@ -57,7 +57,7 @@ export type Copy = {
 
 export const COPY: Record<SettingsLanguage, Copy> = {
 	en: {
-		title: "colorful-tui settings",
+		title: "pi-colorful-tui settings",
 		hint: "↑/↓: move · Enter/Space: change · Esc/q: close",
 		tabs: { general: "General", style: "Style", footer: "Footer", telemetry: "Telemetry" },
 		labels: {
@@ -119,7 +119,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		done: "done",
 	},
 	zh: {
-		title: "colorful-tui 设置",
+		title: "pi-colorful-tui 设置",
 		hint: "↑/↓：移动 · Enter/Space：选择 · Esc/q：关闭",
 		tabs: { general: "常规", style: "风格", footer: "页脚", telemetry: "性能" },
 		labels: {
