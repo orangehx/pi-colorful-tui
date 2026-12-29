@@ -20,7 +20,7 @@ export const TOOL_FRAME_COLORS = [
 export type ToolFrameColor = (typeof TOOL_FRAME_COLORS)[number];
 
 /** Editor cursor shapes supported by the input box. */
-export const EDITOR_CURSORS = ["bar", "underline", "block", "box"] as const;
+export const EDITOR_CURSORS = ["bar", "underline", "block"] as const;
 
 export type EditorCursor = (typeof EDITOR_CURSORS)[number];
 

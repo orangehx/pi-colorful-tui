@@ -96,7 +96,6 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			bar: "Bar |",
 			underline: "Underline _",
 			block: "Block █",
-			box: "Hollow box □",
 		},
 		frameColors: {
 			borderAccent: "Blue · borderAccent",
@@ -158,7 +157,6 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			bar: "竖线 │",
 			underline: "下划线 _",
 			block: "方块 █",
-			box: "方框 □",
 		},
 		frameColors: {
 			borderAccent: "主题蓝 · borderAccent",

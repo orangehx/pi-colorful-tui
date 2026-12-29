@@ -6,7 +6,7 @@ import {
 	type Theme,
 } from "@earendil-works/pi-coding-agent";
 import type { EditorTheme, TUI } from "@earendil-works/pi-tui";
-import { CURSOR_MARKER, truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
+import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import type { BeautifulConfig } from "./config.ts";
 import {
 	getStyle,
@@ -28,11 +28,6 @@ const CURSOR_SHAPE_CODES: Record<string, number> = {
 	block: 2,
 };
 
-// pi-tui fake cursor markers (not exported from the package index except via renderFakeCursor).
-const FAKE_CURSOR_START = "\x1b_pi:fc\x07";
-const FAKE_CURSOR_END = "\x1b_pi:/fc\x07";
-const BOX_CURSOR_RE = /(\x1b_pi:c\x07)?\x1b_pi:fc\x07([\s\S]*?)(?:\x1b_pi:\/fc\x07|$)/g;
-const ENCLOSING_SQUARE = "\u20DE";
 
 export class BeautifulEditor extends CustomEditor {
 	private readonly fullTheme: Theme;
@@ -65,12 +60,6 @@ export class BeautifulEditor extends CustomEditor {
 		const cursor = this.getCursor();
 		if (cursor === this.appliedCursor) return;
 		this.appliedCursor = cursor;
-		if (cursor === "box") {
-			// DECSCUSR has no hollow-block code (vte only maps 0-6), so draw this one ourselves:
-			// keep the text and overlay a combining enclosing square in the cursor color.
-			this.tui.setShowHardwareCursor(false);
-			return;
-		}
 		this.tui.setShowHardwareCursor(true);
 		const terminal = (this.tui as unknown as { terminal?: { write?: (data: string) => void } }).terminal;
 		const code = CURSOR_SHAPE_CODES[cursor] ?? CURSOR_SHAPE_CODES.bar!;
@@ -97,15 +86,7 @@ export class BeautifulEditor extends CustomEditor {
 		const borderPaint = this.borderPaint(style);
 		const rail = borderPaint(style.frame.rail);
 		const innerWidth = Math.max(0, width - 4);
-		let baseLines = super.render(innerWidth);
-		if (this.getCursor() === "box") {
-			const box = this.fullTheme.fg("accent", ENCLOSING_SQUARE);
-			baseLines = baseLines.map((line) =>
-				line.includes(FAKE_CURSOR_START)
-					? line.replace(BOX_CURSOR_RE, (_m, marker: string | undefined, grapheme: string) => `${marker ?? CURSOR_MARKER}${grapheme ?? ""}${box}`)
-					: line,
-			);
-		}
+		const baseLines = super.render(innerWidth);
 		const bottomIdx = findBottomBorderIndex(baseLines);
 
 		const result: string[] = [];
