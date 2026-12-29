@@ -1,7 +1,7 @@
 {
   "name": "pi-colorful-tui",
   "version": "0.2.3",
-  "description": "Local fork of pi-beautiful-tui with thin tool-call frames, configurable frame colors and editor cursor shape.",
+  "description": "Fork of pi-beautiful-tui with thin tool-call frames, configurable frame colors and editor cursor shape.",
   "type": "module",
   "license": "MIT",
   "author": "smithyyang",

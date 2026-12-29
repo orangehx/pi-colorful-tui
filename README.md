@@ -1,10 +1,10 @@
 # pi-colorful-tui
 
-A local fork of **[pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui)** by **[smithyyang](https://github.com/smithyyang)**, which is itself a polished, multilingual and themeable terminal UI extension for the [Pi coding agent](https://github.com/earendil-works/pi).
+A fork of **[pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui)** by **[smithyyang](https://github.com/smithyyang)** — a polished, multilingual and themeable terminal UI extension for the [Pi coding agent](https://github.com/earendil-works/pi).
 
-本仓库是基于 **[smithyyang/pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui)** 修改的本地分支，感谢原作者 [smithyyang](https://github.com/smithyyang) 的出色工作。
+本仓库是基于 **[smithyyang/pi-beautiful-tui](https://github.com/smithyyang/pi-beautiful-tui)** 修改的分支，感谢原作者 [smithyyang](https://github.com/smithyyang) 的出色工作。
 
-## Fork changes / 本分支改动
+## Changes / 本分支改动
 
 - Thin line frames around tool calls instead of filled background blocks (`toolFrame`)
 - Configurable tool frame color via Pi theme tokens (`toolFrameColor`)
