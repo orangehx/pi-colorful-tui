@@ -22,10 +22,20 @@ function fillLine(content: string, width: number): string {
 	return `${truncated}${pad}`;
 }
 
+const CURSOR_SHAPE_CODES: Record<string, number> = {
+	bar: 6,
+	underline: 4,
+	block: 2,
+	box: 7,
+};
+
 export class BeautifulEditor extends CustomEditor {
 	private readonly fullTheme: Theme;
 	private readonly getStyle: () => StyleDef;
 	private readonly getThinkingLevel: () => BeautifulThinkingLevel;
+	private readonly tui: TUI;
+	private readonly getCursor: () => string;
+	private appliedCursor: string | undefined;
 
 	constructor(
 		tui: TUI,
@@ -34,11 +44,28 @@ export class BeautifulEditor extends CustomEditor {
 		fullTheme: Theme,
 		getStyleDef: () => StyleDef,
 		getThinkingLevel: () => BeautifulThinkingLevel,
+		getCursor: () => string = () => "bar",
 	) {
 		super(tui, editorTheme, keybindings, { paddingX: 0 });
 		this.fullTheme = fullTheme;
 		this.getStyle = getStyleDef;
 		this.getThinkingLevel = getThinkingLevel;
+		this.tui = tui;
+		this.getCursor = getCursor;
+		this.applyCursorShape();
+	}
+
+	/** Use the terminal's native cursor so bar/underline/hollow shapes do not paint over text. */
+	private applyCursorShape(): void {
+		const cursor = this.getCursor();
+		if (cursor === this.appliedCursor) return;
+		this.appliedCursor = cursor;
+		this.tui.setShowHardwareCursor(true);
+		const terminal = (this.tui as unknown as { terminal?: { write?: (data: string) => void } }).terminal;
+		const code = CURSOR_SHAPE_CODES[cursor] ?? CURSOR_SHAPE_CODES.bar!;
+		const sequence = `\x1b[${code} q`;
+		if (terminal?.write) terminal.write(sequence);
+		else process.stdout.write(sequence);
 	}
 
 	override setPaddingX(_padding: number): void {
@@ -52,6 +79,7 @@ export class BeautifulEditor extends CustomEditor {
 	}
 
 	render(width: number): string[] {
+		this.applyCursorShape();
 		if (width < 4) return super.render(width);
 
 		const style = this.getStyle();
@@ -106,6 +134,7 @@ export function installEditor(
 			ctx.ui.theme,
 			() => getStyle(getConfig().style),
 			() => pi.getThinkingLevel(),
+			() => getConfig().editorCursor,
 		),
 	);
 	return () => {

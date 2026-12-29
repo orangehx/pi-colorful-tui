@@ -1,6 +1,6 @@
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { Box, Key, matchesKey, SelectList, type SelectItem, type TUI, Text } from "@earendil-works/pi-tui";
-import { TOOL_FRAME_COLORS, type BeautifulConfig, type SettingsLanguage } from "./config.ts";
+import { EDITOR_CURSORS, TOOL_FRAME_COLORS, type BeautifulConfig, type SettingsLanguage } from "./config.ts";
 import { getCopy } from "./i18n.ts";
 import { STYLE_IDS, getStyle, getStylePaint, type StyleId } from "./styles.ts";
 
@@ -25,6 +25,11 @@ function buildItems(tab: Tab, config: BeautifulConfig): SettingItem[] {
 				id: "toolFrameColor",
 				label: copy.labels.toolFrameColor,
 				currentValue: copy.frameColors[config.toolFrameColor] ?? config.toolFrameColor,
+			},
+			{
+				id: "editorCursor",
+				label: copy.labels.editorCursor,
+				currentValue: copy.cursorNames[config.editorCursor] ?? config.editorCursor,
 			},
 			{
 				id: "language",
@@ -76,6 +81,11 @@ function handleSettingChange(tab: Tab, itemId: string, config: BeautifulConfig):
 			const index = TOOL_FRAME_COLORS.indexOf(config.toolFrameColor);
 			const next = TOOL_FRAME_COLORS[(index + 1) % TOOL_FRAME_COLORS.length]!;
 			return { ...config, toolFrameColor: next };
+		}
+		if (itemId === "editorCursor") {
+			const index = EDITOR_CURSORS.indexOf(config.editorCursor);
+			const next = EDITOR_CURSORS[(index + 1) % EDITOR_CURSORS.length]!;
+			return { ...config, editorCursor: next };
 		}
 		if (itemId === "language") {
 			return { ...config, settingsLanguage: cycleLanguage(config.settingsLanguage) };

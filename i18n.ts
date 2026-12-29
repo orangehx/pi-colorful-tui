@@ -1,6 +1,6 @@
 import type { SettingsLanguage } from "./config.ts";
 import { STYLES, STYLE_IDS, type StyleId } from "./styles.ts";
-import type { ToolFrameColor } from "./config.ts";
+import type { EditorCursor, ToolFrameColor } from "./config.ts";
 
 /** Header 里的简短状态文案。 */
 export type Header = {
@@ -19,6 +19,7 @@ export type Copy = {
 		enabled: string;
 		toolFrame: string;
 		toolFrameColor: string;
+		editorCursor: string;
 		language: string;
 		style: string;
 		cwd: string;
@@ -48,6 +49,7 @@ export type Copy = {
 	};
 	styleNames: Record<StyleId, string>;
 	frameColors: Record<ToolFrameColor, string>;
+	cursorNames: Record<EditorCursor, string>;
 	header: Header;
 	working: string;
 	done: string;
@@ -62,6 +64,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			enabled: "Enabled",
 			toolFrame: "Tool call frames",
 			toolFrameColor: "Tool frame color",
+			editorCursor: "Editor cursor",
 			language: "Language",
 			style: "Style",
 			cwd: "Working directory",
@@ -89,6 +92,12 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		styleNames: Object.fromEntries(
 			STYLE_IDS.map((id) => [id, STYLES[id].name.en]),
 		) as Record<StyleId, string>,
+		cursorNames: {
+			bar: "Bar |",
+			underline: "Underline _",
+			block: "Block █",
+			box: "Hollow box □",
+		},
 		frameColors: {
 			borderAccent: "Blue · borderAccent",
 			accent: "Accent · accent",
@@ -117,6 +126,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			enabled: "启用",
 			toolFrame: "工具调用线框",
 			toolFrameColor: "工具线框颜色",
+			editorCursor: "输入框光标",
 			language: "语言",
 			style: "风格",
 			cwd: "当前目录",
@@ -144,6 +154,12 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		styleNames: Object.fromEntries(
 			STYLE_IDS.map((id) => [id, STYLES[id].name.zh]),
 		) as Record<StyleId, string>,
+		cursorNames: {
+			bar: "竖线 │",
+			underline: "下划线 _",
+			block: "方块 █",
+			box: "方框 □",
+		},
 		frameColors: {
 			borderAccent: "主题蓝 · borderAccent",
 			accent: "强调色 · accent",

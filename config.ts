@@ -19,6 +19,11 @@ export const TOOL_FRAME_COLORS = [
 
 export type ToolFrameColor = (typeof TOOL_FRAME_COLORS)[number];
 
+/** Editor cursor shapes supported by the input box. */
+export const EDITOR_CURSORS = ["bar", "underline", "block", "box"] as const;
+
+export type EditorCursor = (typeof EDITOR_CURSORS)[number];
+
 export interface FooterSegments {
 	/** Working directory segment */
 	cwd: boolean;
@@ -54,6 +59,8 @@ export interface BeautifulConfig {
 	toolFrame: boolean;
 	/** Theme color token used for the tool frame lines (errors always use the error token). */
 	toolFrameColor: ToolFrameColor;
+	/** Shape of the input editor cursor. */
+	editorCursor: EditorCursor;
 	footerSegments: FooterSegments;
 	telemetry: TelemetryConfig;
 }
@@ -64,6 +71,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 	style: "open-tui",
 	toolFrame: true,
 	toolFrameColor: "borderAccent",
+	editorCursor: "bar",
 	footerSegments: {
 		cwd: true,
 		sessionName: true,
@@ -146,6 +154,9 @@ export function loadConfig(notify?: (msg: string, level: "warning" | "info") => 
 		}
 		if (!TOOL_FRAME_COLORS.includes(config.toolFrameColor)) {
 			config.toolFrameColor = DEFAULT_CONFIG.toolFrameColor;
+		}
+		if (!EDITOR_CURSORS.includes(config.editorCursor)) {
+			config.editorCursor = DEFAULT_CONFIG.editorCursor;
 		}
 		return config;
 	} catch (err) {
