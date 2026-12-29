@@ -1,5 +1,6 @@
 import type { SettingsLanguage } from "./config.ts";
 import { STYLES, STYLE_IDS, type StyleId } from "./styles.ts";
+import type { ToolFrameColor } from "./config.ts";
 
 /** Header 里的简短状态文案。 */
 export type Header = {
@@ -17,6 +18,7 @@ export type Copy = {
 	labels: {
 		enabled: string;
 		toolFrame: string;
+		toolFrameColor: string;
 		language: string;
 		style: string;
 		cwd: string;
@@ -45,6 +47,7 @@ export type Copy = {
 		reset: string;
 	};
 	styleNames: Record<StyleId, string>;
+	frameColors: Record<ToolFrameColor, string>;
 	header: Header;
 	working: string;
 	done: string;
@@ -58,6 +61,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		labels: {
 			enabled: "Enabled",
 			toolFrame: "Tool call frames",
+			toolFrameColor: "Tool frame color",
 			language: "Language",
 			style: "Style",
 			cwd: "Working directory",
@@ -85,6 +89,16 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		styleNames: Object.fromEntries(
 			STYLE_IDS.map((id) => [id, STYLES[id].name.en]),
 		) as Record<StyleId, string>,
+		frameColors: {
+			borderAccent: "Blue · borderAccent",
+			accent: "Accent · accent",
+			toolTitle: "Title · toolTitle",
+			success: "Green · success",
+			warning: "Amber · warning",
+			error: "Red · error",
+			muted: "Gray · muted",
+			borderMuted: "Dim line · borderMuted",
+		},
 		header: {
 			welcome: "Welcome",
 			commands: "Commands",
@@ -102,6 +116,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		labels: {
 			enabled: "启用",
 			toolFrame: "工具调用线框",
+			toolFrameColor: "工具线框颜色",
 			language: "语言",
 			style: "风格",
 			cwd: "当前目录",
@@ -129,6 +144,16 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		styleNames: Object.fromEntries(
 			STYLE_IDS.map((id) => [id, STYLES[id].name.zh]),
 		) as Record<StyleId, string>,
+		frameColors: {
+			borderAccent: "主题蓝 · borderAccent",
+			accent: "强调色 · accent",
+			toolTitle: "标题色 · toolTitle",
+			success: "成功绿 · success",
+			warning: "警告黄 · warning",
+			error: "错误红 · error",
+			muted: "次要灰 · muted",
+			borderMuted: "暗线灰 · borderMuted",
+		},
 		header: {
 			welcome: "欢迎",
 			commands: "命令",

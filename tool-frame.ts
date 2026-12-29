@@ -51,8 +51,8 @@ function trimBlankEdges(lines: string[]): string[] {
 	return lines.slice(start, end);
 }
 
-function borderToken(frame: FrameState): "error" | "borderAccent" {
-	return frame.hasResult && frame.isError ? "error" : "borderAccent";
+function borderToken(frame: FrameState, color: string): string {
+	return frame.hasResult && frame.isError ? "error" : color;
 }
 
 function borderLine(theme: Theme, width: number, left: string, right: string, token: string): string {
@@ -72,6 +72,7 @@ function makeFrameComponent(
 	frame: FrameState,
 	getComp: () => Component | undefined,
 	position: "call" | "result",
+	getColor: () => string,
 ): Component {
 	return {
 		render(width: number): string[] {
@@ -87,7 +88,7 @@ function makeFrameComponent(
 			}
 			const body = trimBlankEdges(raw);
 			if (width < 12) return body;
-			const token = borderToken(frame);
+			const token = borderToken(frame, getColor());
 			const out: string[] = [];
 			if (position === "call") {
 				if (body.length === 0 && !frame.hasResult) return [];
@@ -128,7 +129,7 @@ export function installToolFrames(pi: ExtensionAPI, getConfig: () => BeautifulCo
 				const frame = getFrameState(context.state);
 				const comp = baseCall(args, theme, proxyContext(context, frame, "call"));
 				frame.callComp = comp;
-				return makeFrameComponent(theme, frame, () => frame.callComp, "call");
+				return makeFrameComponent(theme, frame, () => frame.callComp, "call", () => getConfig().toolFrameColor);
 			},
 			renderResult(result: any, options: any, theme: Theme, context: any): Component {
 				if (!active()) return baseResult(result, options, theme, context);
@@ -138,7 +139,7 @@ export function installToolFrames(pi: ExtensionAPI, getConfig: () => BeautifulCo
 				frame.isError = !!(context?.isError || result?.isError || options?.isError);
 				const comp = baseResult(result, options, theme, proxyContext(context, frame, "result"));
 				frame.resultComp = comp;
-				return makeFrameComponent(theme, frame, () => frame.resultComp, "result");
+				return makeFrameComponent(theme, frame, () => frame.resultComp, "result", () => getConfig().toolFrameColor);
 			},
 		};
 	});

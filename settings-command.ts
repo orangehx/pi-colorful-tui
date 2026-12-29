@@ -1,6 +1,6 @@
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { Box, Key, matchesKey, SelectList, type SelectItem, type TUI, Text } from "@earendil-works/pi-tui";
-import type { BeautifulConfig, SettingsLanguage } from "./config.ts";
+import { TOOL_FRAME_COLORS, type BeautifulConfig, type SettingsLanguage } from "./config.ts";
 import { getCopy } from "./i18n.ts";
 import { STYLE_IDS, getStyle, getStylePaint, type StyleId } from "./styles.ts";
 
@@ -21,6 +21,11 @@ function buildItems(tab: Tab, config: BeautifulConfig): SettingItem[] {
 		return [
 			{ id: "enabled", label: copy.labels.enabled, currentValue: flag(config.enabled) },
 			{ id: "toolFrame", label: copy.labels.toolFrame, currentValue: flag(config.toolFrame) },
+			{
+				id: "toolFrameColor",
+				label: copy.labels.toolFrameColor,
+				currentValue: copy.frameColors[config.toolFrameColor] ?? config.toolFrameColor,
+			},
 			{
 				id: "language",
 				label: copy.labels.language,
@@ -67,6 +72,11 @@ function handleSettingChange(tab: Tab, itemId: string, config: BeautifulConfig):
 	if (tab === "general") {
 		if (itemId === "enabled") return { ...config, enabled: !config.enabled };
 		if (itemId === "toolFrame") return { ...config, toolFrame: !config.toolFrame };
+		if (itemId === "toolFrameColor") {
+			const index = TOOL_FRAME_COLORS.indexOf(config.toolFrameColor);
+			const next = TOOL_FRAME_COLORS[(index + 1) % TOOL_FRAME_COLORS.length]!;
+			return { ...config, toolFrameColor: next };
+		}
 		if (itemId === "language") {
 			return { ...config, settingsLanguage: cycleLanguage(config.settingsLanguage) };
 		}

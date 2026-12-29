@@ -5,6 +5,20 @@ import { STYLE_IDS, type StyleId } from "./styles.ts";
 
 export type SettingsLanguage = "en" | "zh";
 
+/** Theme color tokens selectable for the tool call frame lines. */
+export const TOOL_FRAME_COLORS = [
+	"borderAccent",
+	"accent",
+	"toolTitle",
+	"success",
+	"warning",
+	"error",
+	"muted",
+	"borderMuted",
+] as const;
+
+export type ToolFrameColor = (typeof TOOL_FRAME_COLORS)[number];
+
 export interface FooterSegments {
 	/** Working directory segment */
 	cwd: boolean;
@@ -38,6 +52,8 @@ export interface BeautifulConfig {
 	style: StyleId;
 	/** Draw thin line frames around tool calls instead of filled background blocks. */
 	toolFrame: boolean;
+	/** Theme color token used for the tool frame lines (errors always use the error token). */
+	toolFrameColor: ToolFrameColor;
 	footerSegments: FooterSegments;
 	telemetry: TelemetryConfig;
 }
@@ -47,6 +63,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 	settingsLanguage: "zh",
 	style: "open-tui",
 	toolFrame: true,
+	toolFrameColor: "borderAccent",
 	footerSegments: {
 		cwd: true,
 		sessionName: true,
@@ -126,6 +143,9 @@ export function loadConfig(notify?: (msg: string, level: "warning" | "info") => 
 		}
 		if (!STYLE_IDS.includes(config.style)) {
 			config.style = DEFAULT_CONFIG.style;
+		}
+		if (!TOOL_FRAME_COLORS.includes(config.toolFrameColor)) {
+			config.toolFrameColor = DEFAULT_CONFIG.toolFrameColor;
 		}
 		return config;
 	} catch (err) {
