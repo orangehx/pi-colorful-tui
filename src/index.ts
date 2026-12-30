@@ -5,6 +5,7 @@ import { installFooter } from "./footer.ts";
 import { installHeader } from "./header.ts";
 import { registerSettingsCommand } from "./settings-command.ts";
 import { installToolFrames } from "./tool-frame.ts";
+import { installUserFrame } from "./user-frame.ts";
 import { createInitialState, invalidateUsageCache, getModelMeta, type FooterState } from "./state.ts";
 import { getStyle, getStylePaint } from "./styles.ts";
 import { formatTurnTelemetry, TurnTelemetryTracker } from "./telemetry.ts";
@@ -126,6 +127,8 @@ export default function (pi: ExtensionAPI) {
 			workingTimer = undefined;
 		}
 	};
+
+	installUserFrame(() => config, () => lastCtx?.ui.theme);
 
 	pi.on("session_start", async (_event, ctx) => {
 		lastCtx = ctx;

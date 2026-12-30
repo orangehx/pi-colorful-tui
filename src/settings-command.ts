@@ -31,6 +31,7 @@ function buildItems(tab: Tab, config: BeautifulConfig): SettingItem[] {
 				label: copy.labels.editorCursor,
 				currentValue: copy.cursorNames[config.editorCursor] ?? config.editorCursor,
 			},
+			{ id: "userFrame", label: copy.labels.userFrame, currentValue: flag(config.userFrame) },
 			{
 				id: "language",
 				label: copy.labels.language,
@@ -87,6 +88,7 @@ function handleSettingChange(tab: Tab, itemId: string, config: BeautifulConfig):
 			const next = EDITOR_CURSORS[(index + 1) % EDITOR_CURSORS.length]!;
 			return { ...config, editorCursor: next };
 		}
+		if (itemId === "userFrame") return { ...config, userFrame: !config.userFrame };
 		if (itemId === "language") {
 			return { ...config, settingsLanguage: cycleLanguage(config.settingsLanguage) };
 		}

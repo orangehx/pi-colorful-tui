@@ -61,6 +61,8 @@ export interface BeautifulConfig {
 	toolFrameColor: ToolFrameColor;
 	/** Shape of the input editor cursor. */
 	editorCursor: EditorCursor;
+	/** Draw thin line frames around user messages. */
+	userFrame: boolean;
 	footerSegments: FooterSegments;
 	telemetry: TelemetryConfig;
 }
@@ -72,6 +74,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 	toolFrame: true,
 	toolFrameColor: "borderAccent",
 	editorCursor: "bar",
+	userFrame: true,
 	footerSegments: {
 		cwd: true,
 		sessionName: true,

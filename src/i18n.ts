@@ -20,6 +20,7 @@ export type Copy = {
 		toolFrame: string;
 		toolFrameColor: string;
 		editorCursor: string;
+		userFrame: string;
 		language: string;
 		style: string;
 		cwd: string;
@@ -65,6 +66,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			toolFrame: "Tool call frames",
 			toolFrameColor: "Tool frame color",
 			editorCursor: "Editor cursor",
+			userFrame: "User message frames",
 			language: "Language",
 			style: "Style",
 			cwd: "Working directory",
@@ -127,6 +129,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			toolFrame: "工具调用线框",
 			toolFrameColor: "工具线框颜色",
 			editorCursor: "输入框光标",
+			userFrame: "用户消息线框",
 			language: "语言",
 			style: "风格",
 			cwd: "当前目录",
