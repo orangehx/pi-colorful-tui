@@ -2,12 +2,16 @@ import { UserMessageComponent } from "@earendil-works/pi-coding-agent";
 import { truncateToWidth, visibleWidth } from "@earendil-works/pi-tui";
 import type { BeautifulConfig } from "./config.ts";
 
-const PATCH_KEY = Symbol.for("pi-colorful-tui.userFrame.v1");
+const PATCH_KEY = Symbol.for("pi-colorful-tui.userFrame.original.v1");
+const LEGACY_PATCH_KEY = Symbol.for("pi-colorful-tui.userFrame.v1");
+const PATCH_VERSION_KEY = Symbol.for("pi-colorful-tui.userFrame.version.v1");
 const CONTEXT_KEY = Symbol.for("pi-colorful-tui.userFrame.context.v1");
+const PATCH_VERSION = 3;
 
 type FrameContext = {
 	getConfig: () => BeautifulConfig;
 	getTheme: () => any;
+	render: (component: any, original: (width: number) => string[], width: number) => string[];
 };
 
 function frameRow(line: string, width: number, color: (text: string) => string): string {
@@ -20,9 +24,9 @@ function frameRow(line: string, width: number, color: (text: string) => string):
 function topBorder(width: number, label: string, color: (text: string) => string, labelColor: (text: string) => string): string {
 	const inner = Math.max(0, width - 2);
 	const labelWidth = visibleWidth(label);
-	const labelPart = `─ ${label} `;
-	if (inner <= labelWidth + 3) return color(`╭${"─".repeat(inner)}╮`);
-	const fill = Math.max(0, inner - 1 - visibleWidth(labelPart));
+	// "╭" + "─ " + label + " " + fill + "╮" must total exactly `width` columns.
+	if (inner < labelWidth + 4) return color(`╭${"─".repeat(inner)}╮`);
+	const fill = width - 5 - labelWidth;
 	return color("╭─ ") + labelColor(label) + color(` ${"─".repeat(fill)}╮`);
 }
 
@@ -56,24 +60,46 @@ function wrapUserLines(rawLines: string[], width: number, label: string, theme: 
 /** Draw a thin line frame around user messages so they stand out without a filled background. */
 export function installUserFrame(getConfig: () => BeautifulConfig, getTheme: () => any): void {
 	const g = globalThis as any;
-	g[CONTEXT_KEY] = { getConfig, getTheme } satisfies FrameContext;
+	const context: FrameContext = {
+		getConfig,
+		getTheme,
+		render(component, original, width) {
+			const config = getConfig();
+			if (!config?.enabled || !config.userFrame) return original.call(component, width);
+			const theme = getTheme();
+			if (!theme || typeof theme.fg !== "function") return original.call(component, width);
+			const innerWidth = Math.max(1, width - 4);
+			const lines = original.call(component, innerWidth);
+			const label = config.settingsLanguage === "zh" ? "你" : "you";
+			return wrapUserLines(lines, width, label, theme);
+		},
+	};
+	g[CONTEXT_KEY] = context;
 
 	const proto = (UserMessageComponent as any)?.prototype;
 	if (!proto || typeof proto.render !== "function") return;
-	if (proto.render[PATCH_KEY]) return; // already installed (survives /reload)
 
-	const original = proto.render;
+	// Already on the current patch version? Keep the prototype, but the implementation above is
+	// looked up globally on every render so /reload picks up new code without stacking wrappers.
+	if (proto.render[PATCH_VERSION_KEY] === PATCH_VERSION) return;
+
+	// Unwrap every previous generation of our own patch, so reloads never stack frames.
+	let trueOriginal = proto.render;
+	const seen = new Set<Function>();
+	while (
+		trueOriginal &&
+		(trueOriginal[PATCH_KEY] || trueOriginal[LEGACY_PATCH_KEY]) &&
+		!seen.has(trueOriginal)
+	) {
+		seen.add(trueOriginal);
+		trueOriginal = trueOriginal[PATCH_KEY] ?? trueOriginal[LEGACY_PATCH_KEY];
+	}
 	const patched = function (this: any, width: number): string[] {
 		const ctx: FrameContext | undefined = (globalThis as any)[CONTEXT_KEY];
-		const config = ctx?.getConfig();
-		if (!config?.enabled || !config.userFrame) return original.call(this, width);
-		const theme = ctx?.getTheme();
-		if (!theme || typeof theme.fg !== "function") return original.call(this, width);
-		const innerWidth = Math.max(1, width - 4);
-		const lines = original.call(this, innerWidth);
-		const label = config.settingsLanguage === "zh" ? "你" : "you";
-		return wrapUserLines(lines, width, label, theme);
+		if (ctx) return ctx.render(this, trueOriginal, width);
+		return trueOriginal.call(this, width);
 	};
-	(patched as any)[PATCH_KEY] = original;
+	(patched as any)[PATCH_KEY] = trueOriginal;
+	(patched as any)[PATCH_VERSION_KEY] = PATCH_VERSION;
 	proto.render = patched;
 }
