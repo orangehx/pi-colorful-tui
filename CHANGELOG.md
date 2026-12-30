@@ -13,6 +13,10 @@ First release of the `pi-colorful-tui` fork, based on [smithyyang/pi-beautiful-t
 - `toolFrame` toggle and `toolFrameColor` setting (theme color tokens) in the `/pi-colorful-tui` settings UI.
 - `editorCursor` setting for the input editor cursor: bar, underline, block, or follow terminal, rendered with the terminal's native cursor (DECSCUSR) so it does not cover text.
 - Pebrel is detected as a Nerd Font terminal so footer icons render correctly.
+- Bundled `armada-dark` theme ported from [Armada Core Themes for IntelliJ-based IDEs](https://github.com/DavidSeptimus/armada-theme-intellij-plugin).
+- `toolContentColor` setting for tool call content (default `muted`), with color swatches for frame color options.
+- `userFrameColor` setting and color swatch preview for frame color options.
+- User message frame width aligned with tool call frames.
 
 ### Fixed
 

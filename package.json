@@ -25,6 +25,7 @@
   ],
   "files": [
     "src/**/*.ts",
+    "themes/*.json",
     "README.md",
     "CHANGELOG.md",
     "LICENSE"
@@ -36,6 +37,9 @@
   "pi": {
     "extensions": [
       "./src/index.ts"
+    ],
+    "themes": [
+      "./themes/armada-dark.json"
     ]
   },
   "peerDependencies": {
