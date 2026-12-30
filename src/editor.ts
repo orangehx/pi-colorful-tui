@@ -58,7 +58,10 @@ export class BeautifulEditor extends CustomEditor {
 	/** Use the terminal's native cursor so bar/underline/hollow shapes do not paint over text. */
 	private applyCursorShape(): void {
 		const cursor = this.getCursor();
-		if (cursor === this.appliedCursor) return;
+		// Pi re-applies its own showHardwareCursor setting on reload, which can turn the
+		// hardware cursor off after this editor was installed. Re-enable it whenever needed.
+		const hardware = this.tui.getShowHardwareCursor();
+		if (cursor === this.appliedCursor && hardware) return;
 		this.appliedCursor = cursor;
 		this.tui.setShowHardwareCursor(true);
 		const terminal = (this.tui as unknown as { terminal?: { write?: (data: string) => void } }).terminal;
