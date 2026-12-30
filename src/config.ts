@@ -19,6 +19,11 @@ export const TOOL_FRAME_COLORS = [
 
 export type ToolFrameColor = (typeof TOOL_FRAME_COLORS)[number];
 
+/** Tool content colors: "theme" keeps the theme's own toolTitle/accent colors. */
+export const TOOL_CONTENT_COLORS = ["theme", ...TOOL_FRAME_COLORS] as const;
+
+export type ToolContentColor = (typeof TOOL_CONTENT_COLORS)[number];
+
 /** Editor cursor shapes supported by the input box. */
 export const EDITOR_CURSORS = ["bar", "underline", "block", "terminal"] as const;
 
@@ -65,6 +70,8 @@ export interface BeautifulConfig {
 	userFrame: boolean;
 	/** Theme color token used for user message frame lines. */
 	userFrameColor: ToolFrameColor;
+	/** Color token for tool call titles/primary content ("theme" = keep theme colors). */
+	toolContentColor: ToolContentColor;
 	footerSegments: FooterSegments;
 	telemetry: TelemetryConfig;
 }
@@ -78,6 +85,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 	editorCursor: "bar",
 	userFrame: true,
 	userFrameColor: "borderAccent",
+	toolContentColor: "theme",
 	footerSegments: {
 		cwd: true,
 		sessionName: true,
@@ -166,6 +174,9 @@ export function loadConfig(notify?: (msg: string, level: "warning" | "info") => 
 		}
 		if (!TOOL_FRAME_COLORS.includes(config.userFrameColor)) {
 			config.userFrameColor = DEFAULT_CONFIG.userFrameColor;
+		}
+		if (!TOOL_CONTENT_COLORS.includes(config.toolContentColor)) {
+			config.toolContentColor = DEFAULT_CONFIG.toolContentColor;
 		}
 		return config;
 	} catch (err) {

@@ -55,6 +55,29 @@ function borderToken(frame: FrameState, color: string): string {
 	return frame.hasResult && frame.isError ? "error" : color;
 }
 
+function fgOpening(theme: Theme, token: string): string {
+	try {
+		const probe = theme.fg(token, "\u0001");
+		const idx = probe.indexOf("\u0001");
+		return idx >= 0 ? probe.slice(0, idx) : "";
+	} catch {
+		return "";
+	}
+}
+
+/** Recolor the theme's blue toolTitle/accent text inside a tool call to the chosen token. */
+function recolorToolContent(lines: string[], theme: Theme, token: string): string[] {
+	if (!token || token === "theme") return lines;
+	const target = fgOpening(theme, token);
+	if (!target) return lines;
+	const sources = [fgOpening(theme, "toolTitle"), fgOpening(theme, "accent")].filter(Boolean);
+	let out = lines;
+	for (const src of sources) {
+		out = out.map((line) => (line.includes(src) ? line.split(src).join(target) : line));
+	}
+	return out;
+}
+
 function borderLine(theme: Theme, width: number, left: string, right: string, token: string): string {
 	const inner = Math.max(0, width - 2);
 	return theme.fg(token, `${left}${"─".repeat(inner)}${right}`);
@@ -73,6 +96,7 @@ function makeFrameComponent(
 	getComp: () => Component | undefined,
 	position: "call" | "result",
 	getColor: () => string,
+	getContentColor: () => string,
 ): Component {
 	return {
 		render(width: number): string[] {
@@ -86,7 +110,7 @@ function makeFrameComponent(
 					raw.push(...comp.render(width));
 				}
 			}
-			const body = trimBlankEdges(raw);
+			const body = trimBlankEdges(recolorToolContent(raw, theme, getContentColor()));
 			if (width < 12) return body;
 			const token = borderToken(frame, getColor());
 			const out: string[] = [];
@@ -129,7 +153,14 @@ export function installToolFrames(pi: ExtensionAPI, getConfig: () => BeautifulCo
 				const frame = getFrameState(context.state);
 				const comp = baseCall(args, theme, proxyContext(context, frame, "call"));
 				frame.callComp = comp;
-				return makeFrameComponent(theme, frame, () => frame.callComp, "call", () => getConfig().toolFrameColor);
+				return makeFrameComponent(
+					theme,
+					frame,
+					() => frame.callComp,
+					"call",
+					() => getConfig().toolFrameColor,
+					() => getConfig().toolContentColor,
+				);
 			},
 			renderResult(result: any, options: any, theme: Theme, context: any): Component {
 				if (!active()) return baseResult(result, options, theme, context);
@@ -139,7 +170,14 @@ export function installToolFrames(pi: ExtensionAPI, getConfig: () => BeautifulCo
 				frame.isError = !!(context?.isError || result?.isError || options?.isError);
 				const comp = baseResult(result, options, theme, proxyContext(context, frame, "result"));
 				frame.resultComp = comp;
-				return makeFrameComponent(theme, frame, () => frame.resultComp, "result", () => getConfig().toolFrameColor);
+				return makeFrameComponent(
+					theme,
+					frame,
+					() => frame.resultComp,
+					"result",
+					() => getConfig().toolFrameColor,
+					() => getConfig().toolContentColor,
+				);
 			},
 		};
 	});

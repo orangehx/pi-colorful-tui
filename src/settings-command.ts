@@ -1,6 +1,6 @@
 import type { ExtensionAPI, ExtensionContext, Theme } from "@earendil-works/pi-coding-agent";
 import { Box, Key, matchesKey, SelectList, type SelectItem, type TUI, Text } from "@earendil-works/pi-tui";
-import { EDITOR_CURSORS, TOOL_FRAME_COLORS, type BeautifulConfig, type SettingsLanguage } from "./config.ts";
+import { EDITOR_CURSORS, TOOL_CONTENT_COLORS, TOOL_FRAME_COLORS, type BeautifulConfig, type SettingsLanguage } from "./config.ts";
 import { getCopy } from "./i18n.ts";
 import { STYLE_IDS, getStyle, getStylePaint, type StyleId } from "./styles.ts";
 
@@ -25,6 +25,11 @@ function buildItems(tab: Tab, config: BeautifulConfig): SettingItem[] {
 				id: "toolFrameColor",
 				label: copy.labels.toolFrameColor,
 				currentValue: copy.frameColors[config.toolFrameColor] ?? config.toolFrameColor,
+			},
+			{
+				id: "toolContentColor",
+				label: copy.labels.toolContentColor,
+				currentValue: copy.contentColors[config.toolContentColor] ?? config.toolContentColor,
 			},
 			{
 				id: "editorCursor",
@@ -87,6 +92,11 @@ function handleSettingChange(tab: Tab, itemId: string, config: BeautifulConfig):
 			const index = TOOL_FRAME_COLORS.indexOf(config.toolFrameColor);
 			const next = TOOL_FRAME_COLORS[(index + 1) % TOOL_FRAME_COLORS.length]!;
 			return { ...config, toolFrameColor: next };
+		}
+		if (itemId === "toolContentColor") {
+			const index = TOOL_CONTENT_COLORS.indexOf(config.toolContentColor);
+			const next = TOOL_CONTENT_COLORS[(index + 1) % TOOL_CONTENT_COLORS.length]!;
+			return { ...config, toolContentColor: next };
 		}
 		if (itemId === "editorCursor") {
 			const index = EDITOR_CURSORS.indexOf(config.editorCursor);
@@ -220,6 +230,11 @@ class SettingsUi implements SettingsUiHandle {
 			let currentValue = item.currentValue;
 			if (item.id === "toolFrameColor") currentValue = colorPreview(this.config.toolFrameColor);
 			if (item.id === "userFrameColor") currentValue = colorPreview(this.config.userFrameColor);
+			if (item.id === "toolContentColor") {
+				currentValue = this.config.toolContentColor === "theme"
+					? (copy.contentColors.theme ?? "Follow theme")
+					: colorPreview(this.config.toolContentColor);
+			}
 			return {
 				value: item.id,
 				label: this.compact ? `${item.label}: ${currentValue}` : item.label,

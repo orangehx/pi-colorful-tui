@@ -1,6 +1,6 @@
 import type { SettingsLanguage } from "./config.ts";
 import { STYLES, STYLE_IDS, type StyleId } from "./styles.ts";
-import type { EditorCursor, ToolFrameColor } from "./config.ts";
+import type { EditorCursor, ToolContentColor, ToolFrameColor } from "./config.ts";
 
 /** Header 里的简短状态文案。 */
 export type Header = {
@@ -22,6 +22,7 @@ export type Copy = {
 		editorCursor: string;
 		userFrame: string;
 		userFrameColor: string;
+		toolContentColor: string;
 		language: string;
 		style: string;
 		cwd: string;
@@ -52,6 +53,7 @@ export type Copy = {
 	styleNames: Record<StyleId, string>;
 	frameColors: Record<ToolFrameColor, string>;
 	cursorNames: Record<EditorCursor, string>;
+	contentColors: Record<ToolContentColor, string>;
 	header: Header;
 	working: string;
 	done: string;
@@ -69,6 +71,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			editorCursor: "Editor cursor",
 			userFrame: "User message frames",
 			userFrameColor: "User frame color",
+			toolContentColor: "Tool content color",
 			language: "Language",
 			style: "Style",
 			cwd: "Working directory",
@@ -102,6 +105,17 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			block: "Block █",
 			terminal: "Follow terminal",
 		},
+		contentColors: {
+			theme: "Follow theme",
+			borderAccent: "Blue · borderAccent",
+			accent: "Accent · accent",
+			toolTitle: "Title · toolTitle",
+			success: "Green · success",
+			warning: "Amber · warning",
+			error: "Red · error",
+			muted: "Gray · muted",
+			borderMuted: "Dim line · borderMuted",
+		},
 		frameColors: {
 			borderAccent: "Blue · borderAccent",
 			accent: "Accent · accent",
@@ -133,6 +147,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			editorCursor: "输入框光标",
 			userFrame: "用户消息线框",
 			userFrameColor: "用户线框颜色",
+			toolContentColor: "工具内容颜色",
 			language: "语言",
 			style: "风格",
 			cwd: "当前目录",
@@ -165,6 +180,17 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 			underline: "下划线 _",
 			block: "方块 █",
 			terminal: "跟随终端",
+		},
+		contentColors: {
+			theme: "跟随主题",
+			borderAccent: "主题蓝 · borderAccent",
+			accent: "强调色 · accent",
+			toolTitle: "标题色 · toolTitle",
+			success: "成功绿 · success",
+			warning: "警告黄 · warning",
+			error: "错误红 · error",
+			muted: "次要灰 · muted",
+			borderMuted: "暗线灰 · borderMuted",
 		},
 		frameColors: {
 			borderAccent: "主题蓝 · borderAccent",
