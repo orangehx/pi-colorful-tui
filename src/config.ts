@@ -20,7 +20,7 @@ export const TOOL_FRAME_COLORS = [
 export type ToolFrameColor = (typeof TOOL_FRAME_COLORS)[number];
 
 /** Tool content colors: "theme" keeps the theme's own toolTitle/accent colors. */
-export const TOOL_CONTENT_COLORS = ["theme", ...TOOL_FRAME_COLORS] as const;
+export const TOOL_CONTENT_COLORS = ["theme", "text", ...TOOL_FRAME_COLORS] as const;
 
 export type ToolContentColor = (typeof TOOL_CONTENT_COLORS)[number];
 
@@ -85,7 +85,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 	editorCursor: "bar",
 	userFrame: true,
 	userFrameColor: "borderAccent",
-	toolContentColor: "theme",
+	toolContentColor: "muted",
 	footerSegments: {
 		cwd: true,
 		sessionName: true,

@@ -107,6 +107,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		},
 		contentColors: {
 			theme: "Follow theme",
+			text: "Text · text",
 			borderAccent: "Blue · borderAccent",
 			accent: "Accent · accent",
 			toolTitle: "Title · toolTitle",
@@ -183,6 +184,7 @@ export const COPY: Record<SettingsLanguage, Copy> = {
 		},
 		contentColors: {
 			theme: "跟随主题",
+			text: "正文白 · text",
 			borderAccent: "主题蓝 · borderAccent",
 			accent: "强调色 · accent",
 			toolTitle: "标题色 · toolTitle",
