@@ -207,11 +207,25 @@ class SettingsUi implements SettingsUiHandle {
 			this.container.addChild(new Text(this.stylePreviewLine(), 1, 0));
 		}
 
-		const items = buildItems(this.tab, this.config).map((item) => ({
-			value: item.id,
-			label: this.compact ? `${item.label}: ${item.currentValue}` : item.label,
-			description: this.compact ? undefined : item.currentValue,
-		} as SelectItem));
+		const colorPreview = (token: string) => {
+			let swatch: string;
+			try {
+				swatch = this.theme.fg(token, "■■■");
+			} catch {
+				swatch = "■■■";
+			}
+			return `${swatch} ${copy.frameColors[token as keyof typeof copy.frameColors] ?? token}`;
+		};
+		const items = buildItems(this.tab, this.config).map((item) => {
+			let currentValue = item.currentValue;
+			if (item.id === "toolFrameColor") currentValue = colorPreview(this.config.toolFrameColor);
+			if (item.id === "userFrameColor") currentValue = colorPreview(this.config.userFrameColor);
+			return {
+				value: item.id,
+				label: this.compact ? `${item.label}: ${currentValue}` : item.label,
+				description: this.compact ? undefined : currentValue,
+			} as SelectItem;
+		});
 		this.selectList = new SelectList(items, Math.min(items.length, 10), {
 			selectedPrefix: (t) => this.theme.fg("accent", t),
 			selectedText: (t) => this.theme.fg("accent", t),
