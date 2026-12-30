@@ -63,6 +63,8 @@ export interface BeautifulConfig {
 	editorCursor: EditorCursor;
 	/** Draw thin line frames around user messages. */
 	userFrame: boolean;
+	/** Theme color token used for user message frame lines. */
+	userFrameColor: ToolFrameColor;
 	footerSegments: FooterSegments;
 	telemetry: TelemetryConfig;
 }
@@ -75,6 +77,7 @@ export const DEFAULT_CONFIG: BeautifulConfig = {
 	toolFrameColor: "borderAccent",
 	editorCursor: "bar",
 	userFrame: true,
+	userFrameColor: "borderAccent",
 	footerSegments: {
 		cwd: true,
 		sessionName: true,
@@ -160,6 +163,9 @@ export function loadConfig(notify?: (msg: string, level: "warning" | "info") => 
 		}
 		if (!EDITOR_CURSORS.includes(config.editorCursor)) {
 			config.editorCursor = DEFAULT_CONFIG.editorCursor;
+		}
+		if (!TOOL_FRAME_COLORS.includes(config.userFrameColor)) {
+			config.userFrameColor = DEFAULT_CONFIG.userFrameColor;
 		}
 		return config;
 	} catch (err) {

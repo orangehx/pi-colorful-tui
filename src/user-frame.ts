@@ -30,10 +30,10 @@ function topBorder(width: number, label: string, color: (text: string) => string
 	return color("╭─ ") + labelColor(label) + color(` ${"─".repeat(fill)}╮`);
 }
 
-function wrapUserLines(rawLines: string[], width: number, label: string, theme: any): string[] {
+function wrapUserLines(rawLines: string[], width: number, label: string, theme: any, colorToken: string): string[] {
 	if (width < 12 || rawLines.length === 0) return rawLines;
-	const border = (s: string) => theme.fg("borderAccent", s);
-	const labelColor = (s: string) => theme.fg("accent", theme.bold ? theme.bold(s) : s);
+	const border = (s: string) => theme.fg(colorToken, s);
+	const labelColor = (s: string) => theme.fg(colorToken, theme.bold ? theme.bold(s) : s);
 
 	let lines = [...rawLines];
 	let prefix = "";
@@ -71,7 +71,7 @@ export function installUserFrame(getConfig: () => BeautifulConfig, getTheme: () 
 			const innerWidth = Math.max(1, width - 4);
 			const lines = original.call(component, innerWidth);
 			const label = config.settingsLanguage === "zh" ? "你" : "you";
-			return wrapUserLines(lines, width, label, theme);
+			return wrapUserLines(lines, width, label, theme, config.userFrameColor ?? "borderAccent");
 		},
 	};
 	g[CONTEXT_KEY] = context;

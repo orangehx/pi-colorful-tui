@@ -33,6 +33,11 @@ function buildItems(tab: Tab, config: BeautifulConfig): SettingItem[] {
 			},
 			{ id: "userFrame", label: copy.labels.userFrame, currentValue: flag(config.userFrame) },
 			{
+				id: "userFrameColor",
+				label: copy.labels.userFrameColor,
+				currentValue: copy.frameColors[config.userFrameColor] ?? config.userFrameColor,
+			},
+			{
 				id: "language",
 				label: copy.labels.language,
 				currentValue: copy.values.languages[config.settingsLanguage],
@@ -89,6 +94,11 @@ function handleSettingChange(tab: Tab, itemId: string, config: BeautifulConfig):
 			return { ...config, editorCursor: next };
 		}
 		if (itemId === "userFrame") return { ...config, userFrame: !config.userFrame };
+		if (itemId === "userFrameColor") {
+			const index = TOOL_FRAME_COLORS.indexOf(config.userFrameColor);
+			const next = TOOL_FRAME_COLORS[(index + 1) % TOOL_FRAME_COLORS.length]!;
+			return { ...config, userFrameColor: next };
+		}
 		if (itemId === "language") {
 			return { ...config, settingsLanguage: cycleLanguage(config.settingsLanguage) };
 		}
