@@ -31,7 +31,10 @@ function topBorder(width: number, label: string, color: (text: string) => string
 }
 
 function wrapUserLines(rawLines: string[], width: number, label: string, theme: any, colorToken: string): string[] {
-	if (width < 12 || rawLines.length === 0) return rawLines;
+	if (width < 14 || rawLines.length === 0) return rawLines;
+	// Tool calls sit inside pi's Box with outputPad=1 on both sides, so inset the user frame
+	// by the same single column to keep both frame widths identical.
+	const frameWidth = Math.max(1, width - 2);
 	const border = (s: string) => theme.fg(colorToken, s);
 	const labelColor = (s: string) => theme.fg(colorToken, theme.bold ? theme.bold(s) : s);
 
@@ -51,9 +54,9 @@ function wrapUserLines(rawLines: string[], width: number, label: string, theme: 
 	}
 
 	const out: string[] = [];
-	out.push(prefix + topBorder(width, label, border, labelColor));
-	for (const line of lines) out.push(frameRow(line, width, border));
-	out.push(border("╰" + "─".repeat(Math.max(0, width - 2)) + "╯") + suffix);
+	out.push(prefix + " " + topBorder(frameWidth, label, border, labelColor));
+	for (const line of lines) out.push(" " + frameRow(line, frameWidth, border));
+	out.push(" " + border("╰" + "─".repeat(Math.max(0, frameWidth - 2)) + "╯") + suffix);
 	return out;
 }
 
@@ -68,7 +71,8 @@ export function installUserFrame(getConfig: () => BeautifulConfig, getTheme: () 
 			if (!config?.enabled || !config.userFrame) return original.call(component, width);
 			const theme = getTheme();
 			if (!theme || typeof theme.fg !== "function") return original.call(component, width);
-			const innerWidth = Math.max(1, width - 4);
+			// Match the tool frame inset (1 column each side), then 1 space + border + space inside.
+			const innerWidth = Math.max(1, width - 6);
 			const lines = original.call(component, innerWidth);
 			const label = config.settingsLanguage === "zh" ? "你" : "you";
 			return wrapUserLines(lines, width, label, theme, config.userFrameColor ?? "borderAccent");
